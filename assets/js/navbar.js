@@ -217,19 +217,51 @@
   }
 
   function buildNavItem(item, idx) {
+
     const id = `cuDrop${idx}`;
-    if (!item.items || !item.items.length) {
-      return `<li class="nav-item"><a class="nav-link" href="${item.href}">${item.label}</a></li>`;
+
+    // No dropdown
+    if (!item.items || item.items.length === 0) {
+
+        return `
+            <li class="nav-item">
+                <a class="nav-link" href="${item.href}">
+                    ${item.label}
+                </a>
+            </li>
+        `;
     }
+
+    // Dropdown
     return `
-    <li class="nav-item dropdown">
-      <a class="nav-link dropdown-toggle" href="${item.href}" id="${id}" role="button"
-         data-bs-toggle="dropdown" aria-expanded="false">${item.label}</a>
-      <ul class="dropdown-menu" aria-labelledby="${id}">
-        ${item.items.map(sub => `<li><a class="dropdown-item" href="#">${sub}</a></li>`).join("")}
-      </ul>
-    </li>`;
-  }
+        <li class="nav-item dropdown">
+
+            <a class="nav-link dropdown-toggle"
+               href="${item.href}"
+               id="${id}"
+               role="button"
+               data-bs-toggle="dropdown"
+               aria-expanded="false">
+
+                ${item.label}
+
+            </a>
+
+            <ul class="dropdown-menu" aria-labelledby="${id}">
+
+                ${item.items.map(sub => `
+                    <li>
+                        <a class="dropdown-item" href="${sub.href}">
+                            ${sub.label}
+                        </a>
+                    </li>
+                `).join("")}
+
+            </ul>
+
+        </li>
+    `;
+}
 
   function buildMainNav() {
     const items = CONFIG.mainNav.map(buildNavItem).join("");
