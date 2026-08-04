@@ -262,9 +262,11 @@
 
   function buildHeader() {
     return `
-      ${buildTopbar()}
-      ${buildMainRow()}
-      ${buildMainNav()}
+      <div class="cu-header">
+        ${buildTopbar()}
+        ${buildMainRow()}
+        ${buildMainNav()}
+      </div>
     `;
   }
 
@@ -277,6 +279,8 @@
 
     mount.dataset.navbarInitialized = "true";
     mount.innerHTML = buildHeader();
+
+    const headerEl = mount.querySelector('.cu-header');
 
     /* ---------------- 4. BEHAVIOR: scroll collapses topbar + sticky nav ---------------- */
     const topbar = document.getElementById("cuTopbar");
@@ -294,6 +298,21 @@
           topbar.classList.remove("cu-collapsed");
           mainNav.classList.remove("cu-sticky");
         }
+      }, { passive: true });
+    }
+
+    if (headerEl) {
+      const setBodyPadding = () => { document.body.style.paddingTop = headerEl.offsetHeight + 'px'; };
+      setBodyPadding();
+      window.addEventListener('resize', setBodyPadding, { passive: true });
+
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 50) {
+          headerEl.classList.add('header-scrolled');
+        } else {
+          headerEl.classList.remove('header-scrolled');
+        }
+        setBodyPadding();
       }, { passive: true });
     }
 
@@ -316,3 +335,6 @@
   }
 
 })();
+
+
+
