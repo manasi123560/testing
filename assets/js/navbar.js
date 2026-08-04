@@ -191,7 +191,7 @@
       <div class="container-fluid px-3 px-lg-4">
         <div class="row align-items-center gy-2">
 
-          <div class="col-6 col-lg-3">
+          <div id="cuHeaderLeft" class="col-6 col-lg-3">
             <a href="index.html" class="d-flex align-items-center text-decoration-none cu-logo">
               <div class="cu-brand-text">
                 <div class="cu-name">CU</div>
@@ -282,6 +282,9 @@
 
     const headerEl = mount.querySelector('.cu-header');
 
+    /* make setBodyPadding available to other helpers */
+    let setBodyPadding = null;
+
     /* ---------------- 4. BEHAVIOR: scroll collapses topbar + sticky nav ---------------- */
     const topbar = document.getElementById("cuTopbar");
     const mainNav = document.getElementById("cuMainNav");
@@ -302,7 +305,7 @@
     }
 
     if (headerEl) {
-      const setBodyPadding = () => { document.body.style.paddingTop = headerEl.offsetHeight + 'px'; };
+      setBodyPadding = () => { document.body.style.paddingTop = headerEl.offsetHeight + 'px'; };
       setBodyPadding();
       window.addEventListener('resize', setBodyPadding, { passive: true });
 
@@ -314,6 +317,27 @@
         }
         setBodyPadding();
       }, { passive: true });
+
+      // left side dynamic placeholder initialization
+      const leftMount = mount.querySelector('#cuHeaderLeft');
+      if (leftMount) {
+        // allow server-side or page author to set initial HTML via data attribute
+        if (mount.dataset.leftHtml) {
+          leftMount.innerHTML = mount.dataset.leftHtml;
+        } else if (mount.dataset.leftUrl) {
+          fetch(mount.dataset.leftUrl)
+            .then(r => r.text())
+            .then(html => { leftMount.innerHTML = html; setBodyPadding && setBodyPadding(); })
+            .catch(() => {});
+        }
+
+        // expose API to replace left side dynamically
+        window.setHeaderLeft = function (html) {
+          if (!leftMount) return;
+          leftMount.innerHTML = html;
+          setBodyPadding && setBodyPadding();
+        };
+      }
     }
 
     /* ---------------- 5. Topbar left/right arrow manual scroll (mobile-ish nicety) ---------------- */
