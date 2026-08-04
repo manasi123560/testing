@@ -1,13 +1,3 @@
-/* =====================================================================
-   header.js
-   Dynamically builds the CU-style header (topbar + logo row + navbar)
-   and injects it into <div id="site-header"></div> on ANY page.
-
-   Just include:
-     <div id="site-header"></div>
-     <script src="header.js"></script>
-   on every page and the whole header appears — single source of truth.
-===================================================================== */
 
 (function () {
 
