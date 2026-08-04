@@ -1,0 +1,324 @@
+/*==================================
+        HERO BANNER
+===================================*/
+
+.hero-banner{
+    position: relative;
+    overflow: hidden;
+    height: 100vh;
+    margin-bottom: 350px;
+}
+
+/*==================================
+        CAROUSEL
+===================================*/
+
+#heroCarousel,
+#heroCarousel .carousel-inner,
+#heroCarousel .carousel-item{
+    height:100vh;
+}
+
+.banner-bg{
+    position:relative;
+    width:100%;
+    height:100%;
+    background-size:cover;
+    background-position:center center;
+    background-repeat:no-repeat;
+    animation:zoomBanner 8s linear infinite alternate;
+}
+
+/*==================================
+        OVERLAY
+===================================*/
+
+/* .banner-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+} */
+
+/*==================================
+        CONTENT
+===================================*/
+
+.hero-content{
+
+    position:relative;
+    z-index:2;
+    color:#fff;
+    max-width:650px;
+
+    animation:slideLeft .9s ease;
+
+}
+
+.sub-title{
+
+    display:inline-block;
+    font-size:22px;
+    font-weight:500;
+    letter-spacing:2px;
+    margin-bottom:20px;
+    color:#fff;
+
+}
+
+.hero-content h1{
+
+    font-size:65px;
+    line-height:1.1;
+    font-weight:300;
+    margin-bottom:25px;
+
+}
+
+.hero-content h1 strong{
+
+    font-weight:800;
+
+}
+
+.hero-line{
+
+    width:90px;
+    height:4px;
+    background:#fff;
+    margin:30px 0;
+
+}
+
+.hero-content p{
+
+    font-size:22px;
+    line-height:1.8;
+    margin-bottom:35px;
+    color:#f3f3f3;
+
+}
+
+.hero-btn{
+
+    display:inline-block;
+    padding:16px 42px;
+    background:#e00000;
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+    border-radius:6px;
+    transition:.4s;
+
+}
+
+.hero-btn:hover{
+
+    background:#bb0000;
+    color:#fff;
+    transform:translateY(-5px);
+
+}
+
+/*==================================
+        FIXED FORM
+===================================*/
+
+.hero-form{
+
+    position:absolute;
+
+    right:5%;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:400px;
+
+    background:#fff;
+
+    border-radius:12px;
+
+    padding:35px;
+
+    z-index:999;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.3);
+
+}
+
+.hero-form h3{
+
+    text-align:center;
+    color:#d60000;
+    margin-bottom:25px;
+    font-weight:700;
+
+}
+
+.hero-form .form-control,
+.hero-form .form-select{
+
+    height:50px;
+    margin-bottom:18px;
+    border-radius:8px;
+
+}
+
+.hero-form button{
+
+    height:50px;
+    border-radius:8px;
+    font-size:18px;
+    font-weight:700;
+
+}
+
+/*==================================
+        ANIMATIONS
+===================================*/
+
+@keyframes slideLeft{
+
+    from{
+
+        opacity:0;
+        transform:translateX(-80px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateX(0);
+
+    }
+
+}
+
+@keyframes zoomBanner{
+
+    from{
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        transform:scale(1.08);
+
+    }
+
+}
+
+/*==================================
+        RESPONSIVE
+===================================*/
+
+@media(max-width:1200px){
+
+.hero-content h1{
+
+font-size:55px;
+
+}
+
+.hero-form{
+
+width:350px;
+
+}
+
+}
+
+@media(max-width:991px){
+
+.hero-banner{
+
+height:auto;
+
+}
+
+#heroCarousel,
+#heroCarousel .carousel-inner,
+#heroCarousel .carousel-item{
+
+height:auto;
+
+}
+
+.banner-bg{
+
+padding:120px 0 80px;
+
+}
+
+.hero-content{
+
+text-align:center;
+margin:auto;
+
+}
+
+.hero-line{
+
+margin:25px auto;
+
+}
+
+.hero-content h1{
+
+font-size:42px;
+
+}
+
+.hero-content p{
+
+font-size:18px;
+
+}
+
+.hero-form{
+
+position:relative;
+
+top:auto;
+right:auto;
+
+transform:none;
+
+width:100%;
+
+margin:40px auto;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.hero-content h1{
+
+font-size:32px;
+
+}
+
+.hero-content p{
+
+font-size:16px;
+
+}
+
+.hero-btn{
+
+padding:14px 28px;
+
+}
+
+.sub-title{
+
+font-size:18px;
+
+}
+
+}

@@ -1,0 +1,224 @@
+:root {
+  --cu-red: #E1251B;
+  --cu-red-dark: #c41f16;
+  --cu-dark: #1a1a1a;
+  --cu-gray-nav: #4d4d4d;
+  --cu-text-light: #ffffff;
+  --topbar-h: 42px;
+}
+
+body { padding-top: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+
+/* ================= TOP UTILITY BAR ================= */
+.cu-topbar {
+  background: var(--cu-dark);
+  color: #fff;
+  font-size: 0.8rem;
+  height: var(--topbar-h);
+  overflow: hidden;
+  transition: height 0.35s ease, opacity 0.35s ease;
+}
+.cu-topbar.cu-collapsed {
+  height: 0;
+  opacity: 0;
+}
+.cu-topbar .cu-arrow-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  opacity: 0.7;
+  padding: 0 6px;
+}
+.cu-topbar .cu-arrow-btn:hover { opacity: 1; }
+.cu-topbar a {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.9;
+  font-size: 0.8rem;
+}
+.cu-topbar a:hover { opacity: 1; color: var(--cu-red); }
+.cu-topbar .cu-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  margin-left: 4px;
+}
+.cu-topbar .cu-social a:hover { background: var(--cu-red); }
+.cu-topbar .cu-divider { color: rgba(255,255,255,0.25); margin: 0 2px; }
+
+/* ================= MAIN LOGO / MENU ROW ================= */
+.cu-mainrow { background:#fff; padding: 10px 0; }
+.cu-logo img { height: 55px; }
+.cu-logo .cu-brand-text { line-height: 1.1; }
+.cu-logo .cu-brand-text .cu-name { font-weight: 800; font-size: 1.4rem; letter-spacing: .5px; color:#1a1a1a; }
+.cu-logo .cu-brand-text .cu-tagline { font-size: .7rem; color:#777; letter-spacing:.5px; }
+
+.cu-toplinks { font-size: 0.85rem; }
+.cu-toplinks a {
+  color: #333;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 22px;
+  white-space: nowrap;
+}
+.cu-toplinks a:first-child { margin-left: 0; }
+.cu-toplinks a:hover { color: var(--cu-red); }
+
+/* ---- Sliding Admission Helpline Banner ---- */
+.cu-helpline-wrap {
+  overflow: hidden;
+  border-radius: 6px;
+  width: 300px;
+  max-width: 100%;
+}
+.cu-helpline {
+  background: var(--cu-red);
+  color: #fff;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  position: relative;
+  min-height: 56px;
+}
+.cu-helpline .cu-phone-icon {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  display: flex; align-items:center; justify-content:center;
+  flex-shrink: 0;
+  animation: cu-ring 1.8s infinite;
+}
+@keyframes cu-ring {
+  0%,100% { transform: rotate(0deg); }
+  10%,30% { transform: rotate(-15deg); }
+  20%,40% { transform: rotate(15deg); }
+}
+.cu-helpline .cu-slide-text {
+  overflow: hidden;
+  white-space: nowrap;
+  flex: 1;
+  height: 34px;
+  position: relative;
+}
+.cu-helpline .cu-slide-track {
+  position: absolute;
+  top: 0; left: 0;
+  display: flex;
+  flex-direction: column;
+  animation: cu-slide-up 5s infinite;
+}
+.cu-helpline .cu-slide-track div {
+  height: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.15;
+}
+.cu-helpline .cu-slide-track div small { display:block; font-size:.65rem; opacity:.85; font-weight:400; }
+.cu-helpline .cu-slide-track div strong { font-size: .95rem; letter-spacing:.5px; }
+
+@keyframes cu-slide-up {
+  0%, 20%   { transform: translateY(0%); }
+  25%, 45%  { transform: translateY(-100%); }
+  50%, 70%  { transform: translateY(-200%); }
+  75%, 95%  { transform: translateY(-300%); }
+  100%      { transform: translateY(-400%); }
+}
+
+.cu-helpline .cu-hamburger {
+  display:flex; flex-direction:column; gap:4px;
+  cursor:pointer; padding:6px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 4px;
+}
+.cu-helpline .cu-hamburger span { width:18px; height:2px; background:#fff; display:block; }
+
+.cu-search-btn {
+  background:none; border:none; font-size:1.2rem; color:#1a1a1a; margin-left:18px;
+}
+.cu-search-btn:hover { color: var(--cu-red); }
+
+/* ================= MAIN NAV (Bootstrap navbar) ================= */
+.cu-mainnav {
+  background: var(--cu-gray-nav);
+}
+.cu-mainnav .navbar-nav .nav-link {
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 16px 20px !important;
+  letter-spacing: .3px;
+  position: relative;
+  transition: background .2s ease;
+}
+.cu-mainnav .navbar-nav .nav-item { border-right: 1px solid rgba(255,255,255,0.12); }
+.cu-mainnav .navbar-nav .nav-link:hover,
+.cu-mainnav .navbar-nav .nav-link:focus,
+.cu-mainnav .navbar-nav .nav-item.show .nav-link {
+  background: var(--cu-red);
+  color: #fff !important;
+}
+.cu-mainnav .navbar-nav .nav-link::after { margin-left: 6px; vertical-align: 1px; }
+
+.cu-mainnav .dropdown-menu {
+  border: none;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+  padding: 10px 0;
+  margin-top: 0;
+}
+.cu-mainnav .dropdown-item {
+  padding: 8px 22px;
+  font-size: .9rem;
+  color: #333;
+  font-weight: 500;
+}
+.cu-mainnav .dropdown-item:hover { background: #fdecea; color: var(--cu-red); }
+
+/* Desktop hover-to-open dropdowns */
+@media (min-width: 992px) {
+  .cu-mainnav .nav-item.dropdown:hover .dropdown-menu {
+    display: block;
+  }
+  .cu-mainnav .nav-item.dropdown .dropdown-menu {
+    display: none;
+    animation: cu-fade-in .18s ease;
+  }
+}
+@keyframes cu-fade-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Sticky state after scroll */
+.cu-mainnav.cu-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+/* Mobile nav collapse styling */
+@media (max-width: 991px) {
+  .cu-mainnav .navbar-nav .nav-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .cu-mainnav .navbar-nav .nav-link { padding: 12px 16px !important; }
+  .cu-mainnav .dropdown-menu { background: #3d3d3d; border-radius: 0; }
+  .cu-mainnav .dropdown-item { color: #eee; }
+  .cu-mainnav .dropdown-item:hover { background: var(--cu-red); color:#fff; }
+  .cu-helpline-wrap { width: 100%; margin-top: 10px; }
+  .cu-toplinks { display: none; }
+}
+
+@media (max-width: 767px) {
+  .cu-logo .cu-brand-text .cu-name { font-size: 1.1rem; }
+  .cu-logo img { height: 42px; }
+}
+
+/* Demo hero (only used on index.html) */
+.demo-hero { min-height: 60vh; background: linear-gradient(135deg,#f4f4f4,#e9e9e9); }
